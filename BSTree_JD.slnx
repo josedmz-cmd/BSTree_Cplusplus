@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="BSTree_JD.vcxproj" Id="34adb698-3596-480f-9560-79011be6c412" />
+</Solution>

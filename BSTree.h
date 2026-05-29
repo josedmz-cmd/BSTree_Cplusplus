@@ -60,7 +60,7 @@ private:
 	}
 
 	BSTNode<E>* removeAux(BSTNode<E>* current, E element, E* result) {
-		if (current == nullptr) 
+		if (current == nullptr)
 			throw runtime_error("Element not found.");
 		if (element < current->element) {
 			current->left = removeAux(current->left, element, result);
@@ -84,7 +84,6 @@ private:
 		swap(successor, current);
 		current->right = removeAux(current->right, element, result);
 		return current;
-		
 	}
 
 	BSTNode<E>* getSuccessor(BSTNode<E>* current) {
@@ -125,6 +124,18 @@ private:
 		printAux(current->right);
 		cout << ")";
 	}
+
+	int height(BSTNode<E>* current) {
+		if (current == nullptr)
+			return 0;
+		int lh = height(current->left);
+		int rh = height(current->right);
+		return (lh > rh ? lh : rh) + 1;
+		//if (lf > rh)
+			//return 1 + lf;
+		//return 1 + rh;
+	}
+
 public:
 	BSTree() {
 		root = nullptr;
@@ -201,6 +212,10 @@ public:
 		printAux(root);
 	}
 
+	int getHeight() {
+		return height(root);
+	}
+
 	E* getElement(E element) {
 		return findIter(element);
 	}
@@ -225,17 +240,6 @@ public:
 		if (current->left != nullptr || current->right != nullptr)
 			return 1 + internalCount(current->left) + internalCount(current->right);
 		return 0;
-	}
-
-	int height(BSTNode<E>* current) {
-		if (current == nullptr)
-			return 0;
-		int lh = height(current->left);
-		int rh = height(current->right);
-		return (lh > rh ? lh : rh) + 1;
-		//if (lf > rh)
-			//return 1 + lf;
-		//return 1 + rh;
 	}
 
 	E min(BSTNode<E>* current) { //recursion

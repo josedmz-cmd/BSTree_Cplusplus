@@ -11,12 +11,17 @@ using std::endl;
 int main() {
     srand(time(0));
     BSTree<int>* arbolito = new BSTree<int>();
-    try {
-        arbolito->insert(rand() % 100);
+    for (int i = 0; i < 50; i++) {
+        try {
+            arbolito->insert(rand() % 100);
+        }
+        catch (runtime_error& e) {
+            cout << e.what() << endl;
+        }
     }
-    catch (runtime_error& e) {
-        cout << e.what() << endl;
-    }
+    arbolito->print();
+    cout << endl << arbolito->getHeight();
+    delete arbolito;
 }
 
 // Ejecutar programa: Ctrl + F5 o menú Depurar > Iniciar sin depurar
